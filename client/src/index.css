@@ -1,0 +1,181 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-display: "Poppins", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-hand: "Poppins", sans-serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+}
+
+:root {
+  /* Modern Contemporary Palette */
+  --background: oklch(0.98 0.01 95); /* Clean White */
+  --foreground: oklch(0.22 0.02 50); /* Deep Dark Text */
+  
+  --card: oklch(0.99 0.01 95); /* Pure White Card */
+  --card-foreground: oklch(0.22 0.02 50);
+  
+  --popover: oklch(0.99 0.01 95);
+  --popover-foreground: oklch(0.22 0.02 50);
+  
+  --primary: oklch(0.50 0.18 150); /* Modern Teal/Green */
+  --primary-foreground: oklch(0.99 0.01 95);
+  
+  --secondary: oklch(0.88 0.04 95); /* Light Gray Secondary */
+  --secondary-foreground: oklch(0.30 0.03 50);
+  
+  --muted: oklch(0.92 0.02 95);
+  --muted-foreground: oklch(0.50 0.03 50);
+  
+  --accent: oklch(0.70 0.20 50); /* Warm Orange Accent */
+  --accent-foreground: oklch(0.99 0.01 95);
+  
+  --destructive: oklch(0.55 0.20 25);
+  --destructive-foreground: oklch(0.99 0.01 95);
+  
+  --border: oklch(0.90 0.02 95);
+  --input: oklch(0.95 0.01 95);
+  --ring: oklch(0.50 0.18 150);
+  
+  --radius: 0.75rem; /* Modern rounded corners */
+  
+  --chart-1: oklch(0.50 0.18 150);
+  --chart-2: oklch(0.70 0.20 50);
+  --chart-3: oklch(0.55 0.20 25);
+  --chart-4: oklch(0.75 0.15 60);
+  --chart-5: oklch(0.60 0.10 300);
+}
+
+.dark {
+  --background: oklch(0.15 0.02 50);
+  --foreground: oklch(0.90 0.03 95);
+  
+  --card: oklch(0.20 0.03 50);
+  --card-foreground: oklch(0.90 0.03 95);
+  
+  --popover: oklch(0.20 0.03 50);
+  --popover-foreground: oklch(0.90 0.03 95);
+  
+  --primary: oklch(0.55 0.15 145);
+  --primary-foreground: oklch(0.98 0.01 95);
+  
+  --secondary: oklch(0.25 0.03 50);
+  --secondary-foreground: oklch(0.90 0.03 95);
+  
+  --muted: oklch(0.25 0.02 50);
+  --muted-foreground: oklch(0.70 0.03 95);
+  
+  --accent: oklch(0.60 0.15 250);
+  --accent-foreground: oklch(0.98 0.01 95);
+  
+  --destructive: oklch(0.60 0.20 25);
+  --destructive-foreground: oklch(0.98 0.01 95);
+  
+  --border: oklch(0.30 0.03 50);
+  --input: oklch(0.25 0.03 50);
+  --ring: oklch(0.55 0.15 145);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-body;
+    background-image: url('/images/parchment_texture.png');
+    background-blend-mode: soft-light;
+    background-size: cover;
+    background-attachment: fixed;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-wide text-primary;
+  }
+}
+
+@layer components {
+  .container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .flex {
+    min-height: 0;
+    min-width: 0;
+  }
+
+  @media (min-width: 640px) {
+    .container {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container {
+      padding-left: 2rem;
+      padding-right: 2rem;
+      max-width: 1280px;
+    }
+  }
+  
+  /* Modern Contemporary Components */
+  .modern-card {
+    @apply bg-card border border-border/40 shadow-lg rounded-2xl p-6 relative overflow-hidden hover:shadow-xl transition-shadow duration-300;
+  }
+  
+  .modern-btn {
+    @apply bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg transition-all duration-300 font-body font-semibold text-base py-3 px-8 rounded-xl border-0 hover:scale-105 active:scale-95;
+  }
+  
+  .modern-nav-link {
+    @apply font-body font-semibold text-foreground/70 hover:text-primary transition-colors text-sm tracking-normal uppercase;
+  }
+  
+  .gradient-overlay {
+    @apply absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/40;
+  }
+}
